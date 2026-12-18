@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: ai-planner-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    plan: free
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: LLM_ENABLED
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FIREBASE_AUTH_ENABLED
+        value: "true"
+      - key: FIREBASE_PROJECT_ID
+        value: ai-planner-claude-code
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false
+      - key: LEGACY_JWT_ENABLED
+        value: "true"
+      - key: STUDENT_MODE
+        value: teacher_only
+      - key: MAX_REGISTERED_USERS
+        value: "100"
+      - key: MAX_CONCURRENT_CHATS
+        value: "10"
+      - key: CHAT_RATE_LIMIT_PER_USER
+        value: "30"
+      - key: REQUEST_TIMEOUT
+        value: "60"

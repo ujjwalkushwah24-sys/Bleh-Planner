@@ -1,0 +1,329 @@
+[
+ {
+  "example": "Create my study schedule for next week.",
+  "status_code": 200,
+  "chat_status": "confirmation_required",
+  "pending_id": 1,
+  "pending_summary": [
+   "Add 'Python study' · 2026-12-18 · 18:00–19:30 · recurring: daily",
+   "Add 'Data Structures study' · 2026-12-19 · 18:00–19:30 · recurring: daily"
+  ],
+  "actions": [],
+  "warnings": [],
+  "reply": "Please confirm this exact change before I apply it:\n• Add 'Python study' · 2026-12-18 · 18:00–19:30 · recurring: daily\n• Add 'Data Structures study' · 2026-12-19 · 18:00–19:30 · recurring: daily\n\nNothing has been changed yet. Tap Confirm, or tap Cancel.",
+  "confirm_status": "executed",
+  "confirm_actions": [
+   {
+    "type": "task_created",
+    "id": 273,
+    "title": "Python study",
+    "task": {
+     "date": "2026-12-18",
+     "start_time": "18:00",
+     "end_time": "19:30",
+     "category": "study",
+     "recurring": "daily"
+    }
+   },
+   {
+    "type": "task_created",
+    "id": 304,
+    "title": "Data Structures study",
+    "task": {
+     "date": "2026-12-19",
+     "start_time": "18:00",
+     "end_time": "19:30",
+     "category": "study",
+     "recurring": "daily"
+    }
+   }
+  ]
+ },
+ {
+  "example": "Move tomorrow's Python session to 7 PM.",
+  "status_code": 200,
+  "chat_status": "ok",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [],
+  "warnings": [
+   "Could not confidently find 'Python study'."
+  ],
+  "reply": "Sure! Moving your Python study session to 7 PM tomorrow.\n\n• Move 'Python study' from 18:00–19:30 to 19:00–20:30 on 2026-12-15\n\n⚠ Could not confidently find 'Python study'."
+ },
+ {
+  "example": "Add chest workout every Monday at 6 PM for one hour",
+  "status_code": 200,
+  "chat_status": "confirmation_required",
+  "pending_id": 2,
+  "pending_summary": [
+   "Add 'Chest workout' · 2026-12-18 · 18:00–19:00 · recurring: weekly"
+  ],
+  "actions": [],
+  "warnings": [],
+  "reply": "Please confirm this exact change before I apply it:\n• Add 'Chest workout' · 2026-12-18 · 18:00–19:00 · recurring: weekly\n\nNothing has been changed yet. Tap Confirm, or tap Cancel.",
+  "confirm_status": "executed",
+  "confirm_actions": [
+   {
+    "type": "task_created",
+    "id": 335,
+    "title": "Chest workout",
+    "task": {
+     "date": "2026-12-18",
+     "start_time": "18:00",
+     "end_time": "19:00",
+     "category": "workout",
+     "recurring": "weekly"
+    }
+   }
+  ]
+ },
+ {
+  "example": "I want to gain weight",
+  "status_code": 200,
+  "chat_status": "confirmation_required",
+  "pending_id": 3,
+  "pending_summary": [
+   "Add 'Chest workout' · 2026-12-18 · 18:00–19:00 · recurring: weekly",
+   "Add 'Python study' · 2026-12-15 · 19:00–20:30 · recurring: daily"
+  ],
+  "actions": [],
+  "warnings": [],
+  "reply": "Please confirm this exact change before I apply it:\n• Add 'Chest workout' · 2026-12-18 · 18:00–19:00 · recurring: weekly\n• Add 'Python study' · 2026-12-15 · 19:00–20:30 · recurring: daily\n\nNothing has been changed yet. Tap Confirm, or tap Cancel.",
+  "confirm_status": "executed",
+  "confirm_actions": [
+   {
+    "type": "task_created",
+    "id": 340,
+    "title": "Chest workout",
+    "task": {
+     "date": "2026-12-18",
+     "start_time": "18:00",
+     "end_time": "19:00",
+     "category": "workout",
+     "recurring": "weekly"
+    }
+   },
+   {
+    "type": "task_created",
+    "id": 345,
+    "title": "Python study",
+    "task": {
+     "date": "2026-12-15",
+     "start_time": "19:00",
+     "end_time": "20:30",
+     "category": "study",
+     "recurring": "daily"
+    }
+   }
+  ]
+ },
+ {
+  "example": "Remind me about my interview next Friday at 10 AM",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "task_created",
+    "id": 269,
+    "title": "Interview prep review",
+    "task": {
+     "date": "2026-12-15",
+     "start_time": "18:00",
+     "end_time": "19:30",
+     "category": "work",
+     "recurring": "none"
+    }
+   }
+  ],
+  "warnings": [],
+  "reply": "Sure! Your interview is next Friday, December 22, 2026, at 10 AM. Let's make sure you're well-prepared. How about scheduling a review session for this week to go over key topics?\n\n✓ Added 'Interview prep review' on 2026-12-15 18:00–19:30"
+ },
+ {
+  "example": "Explain decorators.",
+  "status_code": 200,
+  "chat_status": "ok",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [],
+  "warnings": [],
+  "reply": "Great question! Decorators in Python are a powerful feature that allow you to modify or extend the behavior of functions or methods without changing their source code. They are typically used for adding functionality such as logging, access control, or performance measurement to functions or methods"
+ },
+ {
+  "example": "What exercises should I do today?",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "task_created",
+    "id": 270,
+    "title": "Back workout",
+    "task": {
+     "date": "2026-12-14",
+     "start_time": "18:00",
+     "end_time": "19:00",
+     "category": "workout",
+     "recurring": "none"
+    }
+   }
+  ],
+  "warnings": [],
+  "reply": "Since today is a Monday and you've already completed a chest workout last week, how about focusing on a different muscle group today? For example, you could do some back exercises. This will help balance your routine and prevent overtraining.\n\nRemember, variety is key to a well-rounded workout plan!"
+ },
+ {
+  "example": "Suggest today's diet.",
+  "status_code": 200,
+  "chat_status": "ok",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [],
+  "warnings": [],
+  "reply": "Sure, to support your goal of gaining weight, today's diet should focus on balanced meals with a slight calorie surplus. Consider including more proteins, healthy fats, and complex carbohydrates. Here’s a simple suggestion for your diet today:\n\n- Breakfast: Oatmeal with banana and a scoop of protein"
+ },
+ {
+  "example": "What should I study next?",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "task_created",
+    "id": 271,
+    "title": "Study decorators",
+    "task": {
+     "date": "2026-12-14",
+     "start_time": "19:00",
+     "end_time": "20:30",
+     "category": "study",
+     "recurring": "none"
+    }
+   }
+  ],
+  "warnings": [],
+  "reply": "Great question! Since you're deeply learning Python and improving your data structures, let's focus on a topic that integrates both. How about studying decorators today? Decorators can enhance your understanding of Python by allowing you to modify functions dynamically. This will help you grasp adva"
+ },
+ {
+  "example": "I only studied for 30 minutes today.",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "status_set",
+    "id": 271,
+    "title": "Study decorators",
+    "status": "partial",
+    "actual_minutes": 30.0
+   }
+  ],
+  "warnings": [],
+  "reply": "That's okay! Let's make sure you're making steady progress. You can always extend your study sessions or add more focused study time later. For now, marking this as partial completion will help track your progress.\n\nHow about we set a reminder for a short break or a quick snack during your study ses"
+ },
+ {
+  "example": "I wasted today's study time.",
+  "status_code": 200,
+  "chat_status": "ok",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [],
+  "warnings": [],
+  "reply": "I understand, but let's mark today's study session as partial to keep track of your progress. Maybe we can add a reminder for a quick break or snack to help you stay focused next time.\n\nHow about we set a reminder for a short break or a quick snack during your study session to keep you energized and"
+ },
+ {
+  "example": "I have an extra assignment. Fit it into this week.",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "task_created",
+    "id": 272,
+    "title": "Extra assignment",
+    "task": {
+     "date": "2026-12-18",
+     "start_time": "18:00",
+     "end_time": "19:30",
+     "category": "study",
+     "recurring": "none"
+    }
+   }
+  ],
+  "warnings": [],
+  "reply": "Great! Let's make sure to add this extra assignment to your schedule for the week. Since today is Monday, we can plan it for a different day that fits best with your current routine. How about we add it to your Tuesday schedule at 18:00-19:30? This will give you a bit more time to work on it without"
+ },
+ {
+  "example": "Change my default study alarm to 5 minutes before.",
+  "status_code": 200,
+  "chat_status": "confirmation_required",
+  "pending_id": 4,
+  "pending_summary": [
+   "Change settings: alarm_ringtone=content://settings/system/alarm_alert",
+   "Remember preference:study_alarm_minutes_before = 5 minutes before"
+  ],
+  "actions": [],
+  "warnings": [
+   "Ignored unsupported setting 'alarm_minutes_before'."
+  ],
+  "reply": "Please confirm this exact change before I apply it:\n• Change settings: alarm_ringtone=content://settings/system/alarm_alert\n• Remember preference:study_alarm_minutes_before = 5 minutes before\n\nNothing has been changed yet. Tap Confirm, or tap Cancel.\n\n⚠ Ignored unsupported setting 'alarm_minutes_bef",
+  "confirm_status": "executed",
+  "confirm_actions": [
+   {
+    "type": "settings_updated",
+    "fields": {
+     "alarm_ringtone": "content://settings/system/alarm_alert"
+    }
+   },
+   {
+    "type": "remembered",
+    "kind": "preference",
+    "key": "study_alarm_minutes_before"
+   }
+  ]
+ },
+ {
+  "example": "Turn off workout notifications on Sundays.",
+  "status_code": 200,
+  "chat_status": "confirmation_required",
+  "pending_id": 5,
+  "pending_summary": [
+   "Set workout notifications off (Sunday)"
+  ],
+  "actions": [],
+  "warnings": [],
+  "reply": "Please confirm this exact change before I apply it:\n• Set workout notifications off (Sunday)\n\nNothing has been changed yet. Tap Confirm, or tap Cancel.",
+  "confirm_status": "executed",
+  "confirm_actions": [
+   {
+    "type": "notification_pref_set",
+    "category": "workout",
+    "weekday": 6,
+    "enabled": false
+   }
+  ]
+ },
+ {
+  "example": "I completed today's Python session.",
+  "status_code": 200,
+  "chat_status": "executed",
+  "pending_id": null,
+  "pending_summary": [],
+  "actions": [
+   {
+    "type": "status_set",
+    "id": 271,
+    "title": "Study decorators",
+    "status": "partial",
+    "actual_minutes": 30.0
+   }
+  ],
+  "warnings": [],
+  "reply": "Great job on your Python session today! Let's make sure to add this as a partial completion to track your progress.\n\nHow about we set a reminder for a short break or a quick snack during your study session to keep you energized and focused?\n\n✓ Set status as partial for 'Study decorators' on 2026-12-"
+ }
+]

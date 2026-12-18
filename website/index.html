@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI Planner is a private, backend-guarded planner for schedules, tasks, alarms, and AI-assisted planning.">
+  <meta name="theme-color" content="#111827">
+  <title>AI Planner</title>
+  <style>
+    /* Direction: a quiet field-notebook interface with one indigo signal for safe, deliberate action. */
+    :root {
+      --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f8; --text: #172033;
+      --muted: #5e6a80; --line: #d8deea; --accent: #4355d6; --accent-strong: #2939ae;
+      --good: #087f5b; --warn: #9a5b00; --display: "Space Grotesk", "Segoe UI", sans-serif;
+      --body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+      --bg: #0e1421; --surface: #151d2d; --surface-2: #1d273a; --text: #edf1fb;
+      --muted: #aeb9cc; --line: #33415a; --accent: #9ca8ff; --accent-strong: #c5ccff;
+      --good: #64d6ae; --warn: #f2c06b; color-scheme: dark;
+    }}
+    :root[data-theme="dark"] { --bg:#0e1421; --surface:#151d2d; --surface-2:#1d273a; --text:#edf1fb; --muted:#aeb9cc; --line:#33415a; --accent:#9ca8ff; --accent-strong:#c5ccff; --good:#64d6ae; --warn:#f2c06b; color-scheme:dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.55; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    a { color: var(--accent); }
+    .wrap { width: min(1040px, 100%); margin: 0 auto; }
+    header { padding-block: 22px 16px; display:flex; justify-content:space-between; gap:20px; align-items:center; border-bottom:1px solid var(--line); }
+    .brand { color:var(--text); text-decoration:none; font-family:var(--display); font-weight:700; letter-spacing:-.03em; font-size:1.1rem; }
+    nav { display:flex; flex-wrap:wrap; gap:16px; font-size:.88rem; }
+    nav a { text-decoration:none; color:var(--muted); }
+    nav a:hover, nav a:focus { color:var(--accent); }
+    main { padding-block: clamp(42px, 8vw, 94px) 64px; }
+    .hero { max-width: 800px; }
+    .eyebrow { color:var(--accent); font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1,h2,h3 { font-family:var(--display); line-height:1.06; letter-spacing:-.045em; text-wrap:balance; }
+    h1 { font-size:clamp(2.8rem, 8vw, 6.6rem); margin:16px 0 22px; max-width:780px; }
+    h2 { font-size:clamp(1.7rem, 4vw, 2.6rem); margin:0; }
+    h3 { font-size:1.15rem; margin:0; }
+    .lede { max-width:650px; color:var(--muted); font-size:clamp(1.05rem, 2vw, 1.25rem); }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 17px; border:1px solid var(--accent); border-radius:7px; text-decoration:none; font-weight:750; }
+    .button.primary { color:white; background:var(--accent); }
+    .button.primary:hover, .button.primary:focus { background:var(--accent-strong); }
+    .button.secondary { color:var(--accent); background:transparent; }
+    .notice { margin-top:34px; padding:15px 17px; border-left:4px solid var(--warn); background:var(--surface-2); color:var(--muted); }
+    .notice strong { color:var(--text); }
+    .section { padding-block:64px; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:24px; }
+    .section-head p { max-width:420px; margin:0; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+    .card { min-width:0; padding:21px; border:1px solid var(--line); background:var(--surface); border-radius:10px; }
+    .card p { color:var(--muted); margin:10px 0 0; }
+    .status { display:flex; align-items:center; gap:9px; font-family:var(--display); font-weight:700; }
+    .dot { width:10px; height:10px; border-radius:50%; background:var(--warn); }
+    .dot.good { background:var(--good); }
+    footer { padding-block:26px 44px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+    footer a { color:var(--muted); }
+    @media (max-width: 680px) { header { align-items:flex-start; flex-direction:column; } .grid { grid-template-columns:1fr; } .section-head { align-items:flex-start; flex-direction:column; } h1 { font-size:clamp(2.7rem, 16vw, 4.5rem); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html">AI Planner</a>
+      <nav aria-label="Primary"><a href="install.html">Install</a><a href="privacy.html">Privacy</a><a href="status.html">Status</a><a href="changelog.html">Changelog</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="eyebrow">Plan with intent</div>
+        <h1 id="title">Make room for the work that matters.</h1>
+        <p class="lede">AI Planner brings schedules, tasks, nested plans, alarms, and guarded AI actions into one focused Android workspace.</p>
+        <div class="actions">
+          <a class="button primary" id="download" href="install.html">Get the Android app</a>
+          <a class="button secondary" href="install.html">Read installation guide</a>
+        </div>
+        <div class="notice" id="release-notice"><strong>Release channel:</strong> loading the current signed release details.</div>
+      </section>
+      <section class="section" aria-labelledby="built-title">
+        <div class="section-head"><h2 id="built-title">A planner with guardrails.</h2><p>The AI proposes. The backend validates. You stay in control of changes to your plan.</p></div>
+        <div class="grid">
+          <article class="card"><h3>Plans that hold shape</h3><p>Use nested plans, notes, categories, progress rollups, and schedules without losing the wider objective.</p></article>
+          <article class="card"><h3>Alarms that respect time</h3><p>Set task and plan reminders, resync after reboot, and configure notification and ringtone preferences.</p></article>
+          <article class="card"><h3>AI that cannot write freely</h3><p>Chat actions pass through ownership checks, confirmations, receipts, and undo support before mutation.</p></article>
+        </div>
+      </section>
+      <section class="section" aria-labelledby="stack-title">
+        <div class="section-head"><h2 id="stack-title">The public beta stack.</h2><p>Cloud-hosted runtime, server-side AI keys, and a direct APK release channel.</p></div>
+        <div class="grid">
+          <article class="card"><div class="status"><span class="dot"></span> FastAPI on Cloud Run</div><p>The laptop is not required for production traffic.</p></article>
+          <article class="card"><div class="status"><span class="dot"></span> Neon Postgres</div><p>Planner data lives in a managed PostgreSQL database.</p></article>
+          <article class="card"><div class="status"><span class="dot"></span> Gemini → Groq</div><p>Provider failover stays behind the backend; keys never enter the APK.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><span>AI Planner · direct Android distribution</span><span><a href="privacy.html">Privacy</a> · <a href="changelog.html">Changelog</a></span></footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Install in a dedicated local training environment, never in Cloud Run.
+# Pin these after the first successful laptop benchmark and record the lockfile.
+torch>=2.4
+transformers>=4.45
+peft>=0.13
+bitsandbytes>=0.44
+datasets>=3.0
+accelerate>=1.0

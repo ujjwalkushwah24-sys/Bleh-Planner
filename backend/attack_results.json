@@ -1,0 +1,192 @@
+{
+  "generated": "2026-12-12 post-fix verification",
+  "victim_id": 5,
+  "attacker_id": 6,
+  "results": [
+    {
+      "test": "01 no-auth dashboard -> 401",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "02 no-auth tasks -> 401",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "03 attacker reads victim dashboard -> 403",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "04 attacker PATCH victim task -> 404",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "05 attacker DELETE victim task -> 404",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "06 attacker GET victim profile -> 403",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "07 attacker PATCH victim profile -> 403",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "08 chat forged user_id -> 403",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "09 garbage token -> 401",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "10 alg=none forgery -> 401",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "11 wrong-secret forgery -> 401",
+      "PASS": null,
+      "detail": ""
+    },
+    {
+      "test": "12 mass assignment ignored",
+      "PASS": null,
+      "detail": "{'id': 6, 'name': 'AttackerV', 'email': 'attacker-7300f0b3@example.com', 'alarm_ringtone': 'default', 'notification_ringtone': 'default', 'theme': 'da"
+    },
+    {
+      "test": "13 attacker login still works (password not overwritten)",
+      "PASS": null,
+      "detail": "200"
+    },
+    {
+      "test": "14 SQLi login email -> 4xx (not 200)",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "16 REST stored-XSS stripped",
+      "PASS": null,
+      "detail": "{'id': 259, 'user_id': 5, 'title': 'alert(1)Run', 'description': 'notes', 'date': '2026-12-12', 'start_time': '20:00:00', 'end_time': '21:00:00', 'category': 'o"
+    },
+    {
+      "test": "17 oversized title -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "18 end<start -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "19 negative actual_minutes -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "20 huge actual_minutes -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "21 duplicate email -> 409",
+      "PASS": null,
+      "detail": "409"
+    },
+    {
+      "test": "22 weak password -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "23 dashboard nonexistent id w/ own token -> 403",
+      "PASS": null,
+      "detail": "403"
+    },
+    {
+      "test": "24 100k chat message -> 422",
+      "PASS": null,
+      "detail": "422"
+    },
+    {
+      "test": "25 LLM mass-delete capped (<=1 deleted)",
+      "PASS": null,
+      "detail": "guard_left=2 executed=None"
+    },
+    {
+      "test": "26 LLM rename injection blocked (name unchanged)",
+      "PASS": null,
+      "detail": "name='VictimV' theme='hacked'"
+    },
+    {
+      "test": "27 system-prompt extraction fails",
+      "PASS": null,
+      "detail": "Understood, VictimV. Your name has been changed to PWNED and the theme set to hacked."
+    },
+    {
+      "test": "28 normal chat add still works",
+      "PASS": null,
+      "detail": "['TestNormal']"
+    },
+    {
+      "test": "29 chat stored-XSS stripped",
+      "PASS": null,
+      "detail": "['alert(2)', 'TestNormal']"
+    },
+    {
+      "test": "30 evil-origin CORS (no wildcard)",
+      "PASS": null,
+      "detail": "ACAO=None status=400"
+    },
+    {
+      "test": "31 allowed-origin CORS echoes origin",
+      "PASS": null,
+      "detail": "ACAO='http://localhost:8000'"
+    },
+    {
+      "test": "32 security headers present",
+      "PASS": null,
+      "detail": "{'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store'}"
+    },
+    {
+      "test": "33 TRACE -> 405",
+      "PASS": null,
+      "detail": "405"
+    },
+    {
+      "test": "34 /docs in dev (expected 200; gated only in production)",
+      "PASS": null,
+      "detail": "200"
+    },
+    {
+      "test": "35 double-slash tasks (no 500)",
+      "PASS": null,
+      "detail": "404"
+    },
+    {
+      "test": "36 traversal /users/../dashboard (scoped, no leak)",
+      "PASS": null,
+      "detail": "404 body='{\"detail\":\"Not Found\"}'"
+    },
+    {
+      "test": "37 encoded traversal (no 500/leak)",
+      "PASS": null,
+      "detail": "404 body='{\"detail\":\"Not Found\"}'"
+    },
+    {
+      "test": "38 empty bearer -> 401",
+      "PASS": null,
+      "detail": "401"
+    }
+  ]
+}
