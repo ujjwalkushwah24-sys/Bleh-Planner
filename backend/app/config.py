@@ -11,6 +11,8 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./planner.db"
     app_env: str = "development"
+    app_name: str = "Bleh!! Planner"
+    app_version: str = "1.3.2"
     # Development gets an ephemeral secret; production must provide one.
     jwt_secret: str | None = None
     jwt_algorithm: str = "HS256"

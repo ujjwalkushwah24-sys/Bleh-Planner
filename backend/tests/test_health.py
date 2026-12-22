@@ -11,6 +11,14 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
+def test_public_meta_exposes_only_branded_build_metadata():
+    with TestClient(app) as client:
+        response = client.get("/meta")
+
+    assert response.status_code == 200
+    assert response.json() == {"name": "Bleh!! Planner", "version": "1.3.2"}
+
+
 def test_health_does_not_disclose_provider_configuration_or_secrets():
     with TestClient(app) as client:
         response = client.get("/health")

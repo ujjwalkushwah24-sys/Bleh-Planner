@@ -41,7 +41,7 @@ async def lifespan(app: FastAPI):
 
 
 _prod = settings.app_env == "production"  # docs/openapi leak the full API shape; dev-only
-app = FastAPI(title="AI Planner", version="1.1.0", lifespan=lifespan,
+app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan,
               docs_url=None if _prod else "/docs",
               redoc_url=None if _prod else "/redoc",
               openapi_url=None if _prod else "/openapi.json")
@@ -85,6 +85,14 @@ app.include_router(plans.router)
 app.include_router(goals_chat_dashboard.goals_router)
 app.include_router(goals_chat_dashboard.chat_router)
 app.include_router(goals_chat_dashboard.dash_router)
+
+
+@app.get("/meta")
+def meta():
+    """Return safe public build metadata for clients and status pages.
+    NOTE: This endpoint MUST strictly return only non-sensitive public metadata.
+    """
+    return {"name": settings.app_name, "version": settings.app_version}
 
 
 @app.get("/health")

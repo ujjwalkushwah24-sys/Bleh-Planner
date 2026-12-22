@@ -1,6 +1,6 @@
-# AI Planner
+# Bleh!! Planner
 
-AI Planner is an AI-first Android productivity planner. The Android client is
+Bleh!! Planner is an AI-first Android productivity planner. The Android client is
 built with Kotlin and Jetpack Compose; the backend is Python/FastAPI with
 SQLAlchemy; the AI uses an OpenAI-compatible provider such as server-side
 Ollama, Groq, or Gemini.
@@ -10,16 +10,17 @@ The backend remains the authority for business rules and database mutations:
 the LLM proposes structured actions, while the backend validates and executes
 only allowed actions.
 
-## Current status — 2026-12-17
+## Current status — 2026-12-22
 
-- **Version:** Android v1.3.0, versionCode 4.
+- **Product:** Bleh!! Planner
+- **Version:** Android v1.3.2, versionCode 6.
 - **Physical verification:** clean-built APK freshly installed on the connected
   OPPO CPH2373; login was completed and the app opened AI Chat with Planner,
   Dashboard, AI Chat, and Settings navigation visible.
 - **Backend:** FastAPI health endpoint verified; the active local development
   database accepted the demo login after the database-path mismatch was fixed.
 - **Ollama:** verified available with `qwen2.5:7b` and `qwen2.5:3b`.
-- **Tests:** backend suite last reported 26/26 passing; Android debug build and
+- **Tests:** backend suite last reported 74/74 passing; Android debug build and
   fresh phone installation succeeded.
 
 ## Implemented features
@@ -36,9 +37,8 @@ only allowed actions.
   notification is not permanently lost before it is posted.
 - Contextual AI chat for the whole planner and individual plans, validated
   actions, confirmation for risky changes, and undo support.
-- Login/register with JWT persistence, a high-contrast purple login UI, true
-  email placeholder, black entered values, and user-facing authentication
-  errors.
+- Login/register with JWT persistence, branded dark/pink login UI, true email
+  placeholder, and user-facing authentication errors.
 - Theme settings, native ringtone selection, notification controls, exact-alarm
   and battery-optimization guidance.
 

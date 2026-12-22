@@ -7,6 +7,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -18,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import com.aiplanner.ui.ThemeColors
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -1129,31 +1131,51 @@ fun AuthScreen(vm: AuthViewModel, onLoggedIn: (UserDto) -> Unit) {
         }
     }
     val googleConfigured = com.aiplanner.data.FirebaseSession.isGoogleSignInConfigured(ctx)
-    val loginPurple = Color(0xFF6750A4)
 
-    Column(Modifier.fillMaxSize().padding(24.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center) {
-        Text("AI Planner", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.ExtraBold, color = loginPurple)
+    Column(
+        Modifier.fillMaxSize()
+            .background(ThemeColors.brandInk)
+            .padding(24.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Surface(
+            modifier = Modifier.size(72.dp),
+            shape = RoundedCornerShape(22.dp),
+            color = ThemeColors.brandPink,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text("B!", color = Color.White, style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Black)
+            }
+        }
+        Spacer(Modifier.height(18.dp))
+        Text("Bleh!! Planner", style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.ExtraBold, color = Color.White)
+        Text(stringResource(com.aiplanner.R.string.app_tagline),
+            style = MaterialTheme.typography.bodyMedium, color = ThemeColors.brandMuted)
+        Spacer(Modifier.height(6.dp))
         Text(if (isRegister) "Create your account" else "Log in to continue",
-             style = MaterialTheme.typography.titleMedium, color = loginPurple, fontWeight = FontWeight.SemiBold)
+             style = MaterialTheme.typography.titleMedium, color = ThemeColors.brandPurple, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(20.dp))
         if (isRegister) {
-            OutlinedTextField(name, { name = it }, label = { Text("Name", color = loginPurple) },
+            OutlinedTextField(name, { name = it }, label = { Text("Name", color = ThemeColors.brandPurple) },
                               modifier = Modifier.fillMaxWidth(),
-                              colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.Black, unfocusedTextColor = Color.Black, focusedBorderColor = loginPurple, unfocusedBorderColor = loginPurple))
+                              colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = ThemeColors.brandPink, focusedBorderColor = ThemeColors.brandPink, unfocusedBorderColor = ThemeColors.brandPurple))
             Spacer(Modifier.height(10.dp))
         }
         OutlinedTextField(email, { email = it },
-                          label = { Text("Email", color = loginPurple) },
+                          label = { Text("Email", color = ThemeColors.brandPurple) },
                           placeholder = { Text("demo@example.com", color = Color.Gray) },
                           modifier = Modifier.fillMaxWidth(),
-                          colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.Black, unfocusedTextColor = Color.Black, focusedBorderColor = loginPurple, unfocusedBorderColor = loginPurple))
+                          colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = ThemeColors.brandPink, focusedBorderColor = ThemeColors.brandPink, unfocusedBorderColor = ThemeColors.brandPurple))
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(password, { password = it },
-                          label = { Text("Password", color = loginPurple) },
+                          label = { Text("Password", color = ThemeColors.brandPurple) },
                           placeholder = { Text("••••••••", color = Color.Gray) },
             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
             modifier = Modifier.fillMaxWidth(),
-            colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.Black, unfocusedTextColor = Color.Black, focusedBorderColor = loginPurple, unfocusedBorderColor = loginPurple))
+            colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = ThemeColors.brandPink, focusedBorderColor = ThemeColors.brandPink, unfocusedBorderColor = ThemeColors.brandPurple))
         if (error != null) {
             Spacer(Modifier.height(10.dp))
             Text(error!!, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
@@ -1164,7 +1186,7 @@ fun AuthScreen(vm: AuthViewModel, onLoggedIn: (UserDto) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("Use Firebase account", color = loginPurple)
+            Text("Use Firebase account", color = ThemeColors.brandPurple)
             Switch(checked = useFirebase, onCheckedChange = { useFirebase = it })
         }
         if (useFirebase && !googleConfigured) {
@@ -1200,15 +1222,15 @@ fun AuthScreen(vm: AuthViewModel, onLoggedIn: (UserDto) -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = loginPurple,
+                containerColor = ThemeColors.brandPink,
                 contentColor = Color.White,
-                disabledContainerColor = loginPurple.copy(alpha = 0.45f),
+                disabledContainerColor = ThemeColors.brandPink.copy(alpha = 0.45f),
                 disabledContentColor = Color.White.copy(alpha = 0.9f),
             ),
         ) { Text(if (busy) "Please wait" else if (isRegister) "Create account" else "Log in", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         Spacer(Modifier.height(12.dp))
         TextButton(onClick = { isRegister = !isRegister }, modifier = Modifier.fillMaxWidth()) {
-            Text(if (isRegister) "Already have an account? Log in" else "New here? Create an account", fontWeight = FontWeight.Bold, color = loginPurple)
+            Text(if (isRegister) "Already have an account? Log in" else "New here? Create an account", fontWeight = FontWeight.Bold, color = ThemeColors.brandPurple)
         }
     }
 }
