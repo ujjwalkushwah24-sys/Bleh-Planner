@@ -108,4 +108,11 @@ def get_current_user(
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User no longer exists")
+
+    if user.firebase_uid and settings.firebase_auth_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Account is linked to Firebase. Use Firebase authentication.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return user

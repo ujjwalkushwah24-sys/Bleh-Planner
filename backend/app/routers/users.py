@@ -35,8 +35,17 @@ def login(body: UserLogin, db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == body.email.lower()))
     # Run a password check even when the account is absent/legacy, then return
     # the same generic error so login does not reveal registered emails.
-    if user is None or not verify_password(body.password, user.hashed_password):
+    is_valid = user is not None and verify_password(body.password, user.hashed_password)
+
+    if not is_valid:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid email or password")
+
+    if user.firebase_uid and settings.firebase_auth_enabled:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            "Account is linked to Firebase. Use Google sign-in instead."
+        )
+
     return {"access_token": create_access_token(user.id), "token_type": "bearer", "user": user}
 
 

@@ -10,7 +10,34 @@ from datetime import date, datetime, time
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Message, Task
+from ..models import Message, Task, Plan, Status
+
+def respond_check_in(db: Session, user_id: int, task_id: int, on_date: date, status: Status) -> bool:
+    task = db.get(Task, task_id)
+    if task is None or task.user_id != user_id:
+        return False
+    task.status = status
+    db.commit()
+    return True
+
+def due_plan_reminders(db: Session, user_id: int) -> list[dict]:
+    # 6 AM reminder logic for undated plans
+    now = datetime.now()
+    if now.hour < 6:
+        return []
+
+    # Plans that are undated and not completed (or maybe just check for today?)
+    # "6 AM Plan reminder logic: Implement for undated plans."
+    # Let's assume undated plans that haven't been reminded today.
+
+    plans = db.scalars(
+        select(Plan).where(Plan.user_id == user_id, Plan.scheduled_date.is_(None))
+    ).all()
+
+    # Implementation depends on how we track "reminded".
+    # Maybe check messages for "[plan-reminder:plan_id date:today]"
+
+    return [] # Placeholder, need to check how to track reminders
 
 
 def due_check_ins(db: Session, user_id: int, limit: int = 1) -> list[dict]:

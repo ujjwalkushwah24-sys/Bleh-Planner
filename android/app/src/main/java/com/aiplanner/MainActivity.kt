@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 
 private enum class Tab(val label: String, val icon: String) {
     PLANNER("Planner", "▦"), DASHBOARD("Dashboard", "▥"),
-    CHAT("AI Chat", "✦"), SETTINGS("Settings", "⚙")
+    CHAT("AI Chat", "✦")
 }
 
 class MainActivity : ComponentActivity() {
@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
                 val plannerVm: PlannerViewModel = viewModel()
                 val chatVm: ChatViewModel = viewModel()
                 val dashVm: DashboardViewModel = viewModel()
-                var tab by remember { mutableStateOf(Tab.CHAT) }
+                var tab by remember { mutableStateOf(Tab.PLANNER) }
                 var booting by remember { mutableStateOf(true) }
                 var planChat by remember { mutableStateOf<com.aiplanner.data.PlanDto?>(null) }
                 val user by authVm.user.collectAsState()
@@ -164,22 +164,7 @@ class MainActivity : ComponentActivity() {
                                         chatVm.loadPlanHistory(plan.id)
                                     }
                                     tab == Tab.DASHBOARD -> DashboardScreen(dashVm)
-                                    tab == Tab.CHAT -> ChatScreen(chatVm)
-                                    else -> SettingsScreen(
-                                        user = user,
-                                        onSave = { name, alarm, notif, theme, enabled ->
-                                            themePref = theme
-                                            scope.launch {
-                                                try {
-                                                    val updated = ApiClient.service.updateUser(
-                                                        user!!.id,
-                                                        UserUpdateDto(name, alarm, notif, theme, enabled))
-                                                    authVm.refreshUser(updated)
-                                                } catch (e: Exception) { /* offline message shown elsewhere */ }
-                                            }
-                                        },
-                                        onLogout = { authVm.logout(ctx) },
-                                    )
+                                    else -> ChatScreen(chatVm)
                                 }
                             }
                         }

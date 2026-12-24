@@ -115,6 +115,7 @@ def find_or_link_firebase_user(db: Session, claims: FirebaseClaims) -> User:
             raise FirebaseAuthError("Email is already linked to another Firebase user")
         email_user.firebase_uid = claims.uid
         email_user.firebase_linked_at = datetime.now(timezone.utc).replace(tzinfo=None)
+        email_user.hashed_password = None
         db.flush()
         return email_user
 

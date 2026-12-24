@@ -10,10 +10,25 @@ from ..schemas import ALERT_FIELDS, TaskCreate, TaskOut, TaskUpdate, task_out
 from ..security import get_current_user
 from ..services import planner
 from ..services import plans as plan_svc
+from pydantic import BaseModel
 
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 log = logging.getLogger(__name__)
 
+class TaskReorder(BaseModel):
+    task_ids: list[int]
+
+@router.put("/reorder")
+def reorder_tasks(
+    body: TaskReorder,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    for i, task_id in enumerate(body.task_ids):
+        task = _owned_task(task_id, current_user.id, db)
+        task.sort_order = i
+    db.commit()
+    return {"ok": True}
 
 def _owned_task(task_id: int, user_id: int, db: Session) -> Task:
     task = db.get(Task, task_id)

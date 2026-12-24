@@ -389,6 +389,11 @@ class CheckInAckRequest(BaseModel):
     task_id: int
     date: date_t
 
+class CheckInRespondRequest(BaseModel):
+    task_id: int
+    date: date_t
+    status: Status
+
 
 class ChatRequest(BaseModel):
     # Kept optional during migration from the demo client. Authenticated

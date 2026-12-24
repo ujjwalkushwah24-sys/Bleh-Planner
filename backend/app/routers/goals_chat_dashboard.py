@@ -6,7 +6,10 @@ from sqlalchemy.orm import Session
 
 from ..db import get_db
 from ..models import Goal, User
-from ..schemas import ChatRequest, ChatResponse, CheckInAckRequest, DashboardOut, GoalCreate, GoalOut
+from ..schemas import (
+    ChatRequest, ChatResponse, CheckInAckRequest, CheckInRespondRequest,
+    DashboardOut, GoalCreate, GoalOut
+)
 from ..security import get_current_user
 from ..services import chat as chat_svc
 from ..services import dashboard as dash_svc
@@ -122,5 +125,16 @@ def ack_check_in(
     db: Session = Depends(get_db),
 ):
     if not proactive.ack_check_in(db, current_user.id, body.task_id, body.date):
+        raise HTTPException(404, "task not found")
+    return {"ok": True}
+
+
+@dash_router.post("/check-ins/respond")
+def respond_check_in(
+    body: CheckInRespondRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if not proactive.respond_check_in(db, current_user.id, body.task_id, body.date, body.status):
         raise HTTPException(404, "task not found")
     return {"ok": True}

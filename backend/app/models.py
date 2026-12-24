@@ -20,7 +20,18 @@ class Category(str, enum.Enum):
     diet = "diet"
     work = "work"
     personal = "personal"
+    todo = "todo"
     other = "other"
+
+
+class PlanKind(str, enum.Enum):
+    plan = "plan"
+    schedule = "schedule"
+
+
+class TaskKind(str, enum.Enum):
+    task = "task"
+    todo = "todo"
 
 
 class User(Base):
@@ -90,6 +101,7 @@ class Plan(Base):
     description: Mapped[str] = mapped_column(Text, default="")
     objective: Mapped[str] = mapped_column(Text, default="")
     category: Mapped[Category] = mapped_column(Enum(Category), default=Category.other, index=True)
+    kind: Mapped[PlanKind] = mapped_column(Enum(PlanKind), default=PlanKind.plan, index=True)
     sort_order: Mapped[int] = mapped_column(default=0)
     # Optional schedule for the plan itself (drives a plan-level reminder).
     scheduled_date: Mapped[date | None] = mapped_column(Date, nullable=True)
@@ -133,13 +145,17 @@ class Task(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     plan_id: Mapped[int | None] = mapped_column(ForeignKey("plans.id"), index=True, nullable=True)
+    parent_id: Mapped[int | None] = mapped_column(ForeignKey("tasks.id"), index=True, nullable=True)
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str] = mapped_column(Text, default="")
-    date: Mapped[date] = mapped_column(Date, index=True)
-    start_time: Mapped[time] = mapped_column(Time)
-    end_time: Mapped[time] = mapped_column(Time)
+    note: Mapped[str] = mapped_column(Text, default="")
+    date: Mapped[date | None] = mapped_column(Date, index=True, nullable=True)
+    start_time: Mapped[time | None] = mapped_column(Time, nullable=True)
+    end_time: Mapped[time | None] = mapped_column(Time, nullable=True)
     category: Mapped[Category] = mapped_column(Enum(Category), default=Category.other, index=True)
+    kind: Mapped[TaskKind] = mapped_column(Enum(TaskKind), default=TaskKind.task, index=True)
     status: Mapped[Status] = mapped_column(Enum(Status), default=Status.pending)
+    sort_order: Mapped[int] = mapped_column(default=0)
     actual_minutes: Mapped[float] = mapped_column(Float, default=0)  # device-reported effort
     # Nullable alert overrides: NULL = inherit (parent plan, then user global
     # for tones / defaults for flags). Existing rows were backfilled so
